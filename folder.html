@@ -85,7 +85,11 @@
 <script>
     (function() {
         let rootFolderId = localStorage.getItem('siswaklik_drive_folder_id') || 'root';
-        let currentFolderId = localStorage.getItem('siswaklik_current_folder_id') || rootFolderId;
+        
+        // MENETAPKAN SEMULA (RESET) NAVIGASI KE HOME SETIAP KALI PENGGUNA MASUK KEMBALI
+        let currentFolderId = rootFolderId; 
+        localStorage.setItem('siswaklik_current_folder_id', rootFolderId);
+        localStorage.removeItem('siswaklik_current_folder_name');
 
         // Pemetaan Ikon Berdasarkan Jenis Fail
         function getFileIcon(mimeType, fileName = '') {
@@ -141,6 +145,9 @@
 
             const allLocal = JSON.parse(localStorage.getItem('siswa_local_files')) || [];
             const localFiles = allLocal.filter(f => f.parentId === currentFolderId && f.status === 'pending_sync');
+
+            // MENAPIS (FILTER) FOLDER "RUANG KOLABORASI" DARIPADA DIPAPARKAN
+            driveItems = driveItems.filter(item => !(item.mimeType === 'application/vnd.google-apps.folder' && item.name === 'Ruang Kolaborasi'));
 
             if (driveItems.length === 0 && localFiles.length === 0) {
                 container.innerHTML = `
@@ -446,162 +453,4 @@
 
         renderFiles();
     })();
-    
-    (function() {
-        let rootFolderId = localStorage.getItem('siswaklik_drive_folder_id') || 'root';
-        let currentFolderId = localStorage.getItem('siswaklik_current_folder_id') || rootFolderId;
-
-        // ==========================================
-        // 1. FUNGSI RESET NAVIGASI (Penyelesaian Isu Melekat Folder Lama)
-        // ==========================================
-        // Fungsi ini akan dijalankan setiap kali komponen fail dimuatkan semula
-        // Ia memastikan paparan sentiasa bermula dari folder Root/Utama SiswaKlik
-        window.resetToHome = function() {
-            currentFolderId = rootFolderId;
-            localStorage.setItem('siswaklik_current_folder_id', rootFolderId);
-            localStorage.removeItem('siswaklik_current_folder_name');
-        };
-
-        // Jalankan reset automatik sebaik sahaja script ini di-load (bila pengguna klik menu Fail Peribadi)
-        resetToHome();
-
-        // Pemetaan Ikon Berdasarkan Jenis Fail
-        function getFileIcon(mimeType, fileName = '') {
-            const ext = fileName.split('.').pop().toLowerCase();
-            
-            if (mimeType === 'application/vnd.google-apps.folder') return 'fas fa-folder text-amber-400';
-            
-            if (mimeType === 'application/pdf') return 'fas fa-file-pdf text-red-500';
-            if (mimeType.includes('word') || ['doc', 'docx', 'rtf', 'odt'].includes(ext)) return 'fas fa-file-word text-blue-500';
-            if (mimeType.includes('text/plain') || ext === 'txt') return 'fas fa-file-alt text-slate-400';
-            if (mimeType.includes('spreadsheet') || mimeType.includes('excel') || ['xls', 'xlsx', 'csv', 'ods'].includes(ext)) return 'fas fa-file-excel text-green-600';
-            if (mimeType.includes('presentation') || mimeType.includes('powerpoint') || ['ppt', 'pptx', 'odp'].includes(ext)) return 'fas fa-file-powerpoint text-orange-500';
-            if (mimeType.includes('image/')) return 'fas fa-file-image text-emerald-500';
-            if (mimeType.includes('video/')) return 'fas fa-file-video text-purple-500';
-            if (mimeType.includes('audio/')) return 'fas fa-file-audio text-pink-500';
-            if (['zip', 'rar', '7z', 'tar', 'gz'].includes(ext)) return 'fas fa-file-archive text-yellow-600';
-            if (['js', 'gs', 'py', 'html', 'css', 'java', 'cpp', 'json', 'sql', 'php'].includes(ext)) return 'fas fa-file-code text-indigo-500';
-
-            return 'fas fa-file-alt text-slate-400';
-        }
-
-        window.renderFiles = async function() {
-            const container = document.getElementById('fileList');
-            const pathLabel = document.getElementById('current-path');
-            const accessToken = localStorage.getItem('siswaklik_access_token');
-            
-            const currentName = localStorage.getItem('siswaklik_current_folder_name') || '';
-            pathLabel.innerHTML = currentName ? `<i class="fas fa-chevron-right text-[10px] text-slate-300"></i> <span class="text-blue-600">${currentName}</span>` : '';
-
-            container.innerHTML = `
-                <div class="col-span-full flex flex-col items-center justify-center py-20 text-slate-400">
-                    <i class="fas fa-circle-notch fa-spin text-3xl mb-4 text-blue-600"></i>
-                    <p class="font-bold animate-pulse">Menghubungi Cloud Storage...</p>
-                </div>`;
-
-            let driveItems = [];
-            if (accessToken) {
-                try {
-                    const q = `'${currentFolderId}' in parents and trashed = false`;
-                    const response = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id, name, mimeType, size, webViewLink)&orderBy=folder,name&pageSize=1000`, {
-                        headers: { 'Authorization': `Bearer ${accessToken}` }
-                    });
-                    
-                    if (!response.ok) throw new Error("Akses Drive Ditolak");
-                    
-                    const data = await response.json();
-                    driveItems = data.files || [];
-                } catch (e) { 
-                    container.innerHTML = `<div class="col-span-full text-center py-10 text-red-500 font-bold bg-red-50 rounded-2xl">Sesi tamat atau ralat sambungan. Sila log masuk semula.</div>`;
-                    return;
-                }
-            }
-
-            const allLocal = JSON.parse(localStorage.getItem('siswa_local_files')) || [];
-            const localFiles = allLocal.filter(f => f.parentId === currentFolderId && f.status === 'pending_sync');
-
-            // ==========================================
-            // 2. CODING FILTER FOLDER "Ruang Kolaborasi"
-            // ==========================================
-            // Menapis (remove) folder bernama 'Ruang Kolaborasi' daripada senarai paparan Google Drive
-            driveItems = driveItems.filter(item => {
-                const isRuangKolaborasi = item.mimeType === 'application/vnd.google-apps.folder' && item.name.trim() === 'Ruang Kolaborasi';
-                return !isRuangKolaborasi;
-            });
-
-            if (driveItems.length === 0 && localFiles.length === 0) {
-                container.innerHTML = `
-                    <div class="col-span-full flex flex-col items-center justify-center py-20 text-slate-300">
-                        <i class="fas fa-folder-open text-6xl mb-4"></i>
-                        <p class="text-lg font-bold">Folder ini masih kosong</p>
-                    </div>`;
-                return;
-            }
-
-            container.innerHTML = '';
-
-            driveItems.forEach(item => {
-                const isFolder = item.mimeType === 'application/vnd.google-apps.folder';
-                const iconClass = getFileIcon(item.mimeType, item.name);
-
-                if (isFolder) {
-                    container.innerHTML += `
-                        <div onclick="enterFolder('${item.id}', '${item.name.replace(/'/g, "\\'")}')" class="bg-white p-6 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all cursor-pointer group file-card relative">
-                            <div class="flex justify-between items-start mb-4">
-                                <div class="text-4xl group-hover:scale-110 transition-transform"><i class="${iconClass}"></i></div>
-                                <div class="flex gap-1">
-                                    <button onclick="shareItem(event, '${item.webViewLink || ''}', '${item.name.replace(/'/g, "\\'")}')" class="text-slate-200 hover:text-blue-500 p-2 transition-colors" title="Kongsi">
-                                        <i class="fas fa-share-alt"></i>
-                                    </button>
-                                    <button onclick="deleteItem(event, '${item.id}', '${item.name.replace(/'/g, "\\'")}')" class="text-slate-200 hover:text-red-500 p-2 transition-colors" title="Padam">
-                                        <i class="fas fa-trash-alt"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <h4 class="font-bold text-slate-800 truncate" title="${item.name}">${item.name}</h4>
-                            <p class="text-[10px] text-slate-400 font-black uppercase tracking-widest mt-2">Folder</p>
-                        </div>`;
-                } else {
-                    container.innerHTML += renderFileCard(item, true);
-                }
-            });
-
-            // Tunjuk fail offline (jika masih ada dalam queue lama)
-            localFiles.forEach(file => {
-                const existsInDrive = driveItems.some(di => di.name === file.name);
-                if (!existsInDrive) {
-                    container.innerHTML += renderFileCard({ id: file.id, name: file.name, mimeType: file.mimeType || 'application/octet-stream' }, false);
-                }
-            });
-        };
-
-        function renderFileCard(file, isSynced) {
-            const iconClass = getFileIcon(file.mimeType || '', file.name);
-            const typeLabel = (file.name.split('.').pop() || 'FAIL').toUpperCase();
-            
-            return `
-                <div class="bg-white p-6 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all file-card">
-                    <div class="flex justify-between items-start mb-4">
-                        <div class="text-4xl"><i class="${iconClass}"></i></div>
-                        <div class="flex gap-1">
-                            ${isSynced ? `
-                                <button onclick="shareItem(event, '${file.webViewLink || ''}', '${file.name.replace(/'/g, "\\'")}')" class="text-slate-200 hover:text-blue-500 p-2 transition-colors" title="Kongsi">
-                                    <i class="fas fa-share-alt"></i>
-                                </button>
-                                <button onclick="deleteItem(event, '${file.id}', '${file.name.replace(/'/g, "\\'")}')" class="text-slate-200 hover:text-red-500 p-2 transition-colors" title="Padam">
-                                    <i class="fas fa-trash-alt"></i>
-                                </button>
-                            ` : ''}
-                        </div>
-                    </div>
-                    <h4 class="font-bold text-slate-800 truncate" title="${file.name}">${file.name}</h4>
-                    <p class="text-[9px] text-slate-400 font-bold mt-1">${typeLabel} • ${isSynced ? 'Cloud' : 'Offline'}</p>
-                    <div class="flex items-center justify-between mt-4">
-                        <span class="text-[9px] px-3 py-1 rounded-full font-black uppercase tracking-tighter ${isSynced ? 'bg-green-50 text-green-600' : 'bg-amber-50 text-amber-600 animate-pulse'}">
-                            ${isSynced ? '● Synced' : '● Pending'}
-                        </span>
-                        <button onclick="handleFileAction('${file.id}', '${file.name.replace(/'/g, "\\'")}', '${file.mimeType}')" class="text-blue-600 font-black text-sm hover:text-blue-800 transition-colors">Lihat</button>
-                    </div>
-                </div>`;
-        }
 </script>
