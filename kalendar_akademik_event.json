@@ -1,286 +1,300 @@
 {
-  "tahun": "2025/2026",
+  "tahun": "2026/2027",
   "sumber": "Universiti Kebangsaan Malaysia",
   "acara_akademik_dan_cuti": [
     {
       "bil": 1,
       "peristiwa": "Pendaftaran Diri Pelajar Baharu (Pascasiswazah)",
-      "tarikh": "19 Sept - 5 Okt. 2025",
+      "tarikh": "14 - 27 Sept. 2026",
       "tempoh": "2 minggu",
       "jenis": "Aktiviti Akademik (Semester 1)"
     },
     {
       "bil": 2,
       "peristiwa": "Lapor Diri Pelajar Baharu dan MAW (Prasiswazah)",
-      "tarikh": "27 Sept - 5 Okt. 2025",
+      "tarikh": "19 - 27 Sept. 2026",
       "tempoh": "1 minggu",
       "jenis": "Aktiviti Akademik (Semester 1)"
     },
     {
       "bil": 3,
       "peristiwa": "Sesi Pembelajaran (Minggu 1-6)",
-      "tarikh": "6 Okt - 16 Nov. 2025",
+      "tarikh": "28 Sept. - 8 Nov. 2026",
       "tempoh": "6 minggu",
       "jenis": "Aktiviti Akademik (Semester 1)"
     },
     {
       "bil": 4,
       "peristiwa": "Hari Deepavali",
-      "tarikh": "20 Oktober 2025",
+      "tarikh": "8 November 2026",
       "tempoh": "-",
       "jenis": "Cuti Umum (Semester 1)"
     },
     {
       "bil": 5,
-      "peristiwa": "Cuti Pertengahan Semester",
-      "tarikh": "17 - 23 Nov. 2025",
-      "tempoh": "1 minggu",
-      "jenis": "Aktiviti Akademik (Semester 1)"
+      "peristiwa": "Cuti Perayaan Hari Deepavali",
+      "tarikh": "9 November 2026",
+      "tempoh": "-",
+      "jenis": "Cuti Umum (Semester 1)"
     },
     {
       "bil": 6,
-      "peristiwa": "Majlis Konvokesyen UKM ke-53",
-      "tarikh": "22 - 28 Nov. 2025",
-      "tempoh": "7 hari",
+      "peristiwa": "Cuti Pertengahan Semester",
+      "tarikh": "9 - 15 Nov. 2026",
+      "tempoh": "1 minggu",
       "jenis": "Aktiviti Akademik (Semester 1)"
     },
     {
       "bil": 7,
       "peristiwa": "Sesi Pembelajaran (Minggu 7-14)",
-      "tarikh": "24 Nov. 2025 - 18 Jan. 2026",
+      "tarikh": "16 Nov. 2026 - 10 Jan. 2027",
       "tempoh": "8 minggu",
       "jenis": "Aktiviti Akademik (Semester 1)"
     },
     {
       "bil": 8,
-      "peristiwa": "Hari Keputeraan Sultan Selangor",
-      "tarikh": "11 Disember 2025",
-      "tempoh": "-",
-      "jenis": "Cuti Umum (Semester 1)"
+      "peristiwa": "Majlis Konvokesyen UKM ke-54",
+      "tarikh": "21 - 30 Nov. 2026",
+      "tempoh": "10 hari",
+      "jenis": "Aktiviti Akademik (Semester 1)"
     },
     {
       "bil": 9,
-      "peristiwa": "Hari Krismas",
-      "tarikh": "25 Disember 2025",
+      "peristiwa": "Hari Keputeraan Sultan Selangor",
+      "tarikh": "11 Disember 2026",
       "tempoh": "-",
       "jenis": "Cuti Umum (Semester 1)"
     },
     {
       "bil": 10,
-      "peristiwa": "Tahun Baharu",
-      "tarikh": "1 Januari 2026",
+      "peristiwa": "Hari Krismas",
+      "tarikh": "25 Disember 2026",
       "tempoh": "-",
       "jenis": "Cuti Umum (Semester 1)"
     },
     {
       "bil": 11,
-      "peristiwa": "Minggu Ulangkaji",
-      "tarikh": "19 - 25 Jan. 2026",
-      "tempoh": "1 minggu",
-      "jenis": "Aktiviti Akademik (Semester 1)"
-    },
-    {
-      "bil": 12,
-      "peristiwa": "Peperiksaan Akhir",
-      "tarikh": "26 Jan - 15 Feb. 2026",
-      "tempoh": "3 minggu",
-      "jenis": "Aktiviti Akademik (Semester 1)"
-    },
-    {
-      "bil": 13,
-      "peristiwa": "Hari Wilayah Persekutuan",
-      "tarikh": "1 Februari 2026",
+      "peristiwa": "Tahun Baharu",
+      "tarikh": "1 Januari 2027",
       "tempoh": "-",
       "jenis": "Cuti Umum (Semester 1)"
     },
     {
+      "bil": 12,
+      "peristiwa": "Minggu Ulangkaji",
+      "tarikh": "11 - 17 Jan. 2027",
+      "tempoh": "1 minggu",
+      "jenis": "Aktiviti Akademik (Semester 1)"
+    },
+    {
+      "bil": 13,
+      "peristiwa": "Peperiksaan Akhir",
+      "tarikh": "18 Jan. - 7 Feb. 2027",
+      "tempoh": "3 minggu",
+      "jenis": "Aktiviti Akademik (Semester 1)"
+    },
+    {
       "bil": 14,
       "peristiwa": "Hari Thaipusam",
-      "tarikh": "1-2 Februari 2026",
+      "tarikh": "22 Januari 2027",
       "tempoh": "-",
       "jenis": "Cuti Umum (Semester 1)"
     },
     {
       "bil": 15,
-      "peristiwa": "Cuti Semester",
-      "tarikh": "16 Feb - 8 Mac 2026",
-      "tempoh": "3 minggu",
-      "jenis": "Aktiviti Akademik (Semester 1)"
+      "peristiwa": "Hari Wilayah Persekutuan",
+      "tarikh": "1 Februari 2027",
+      "tempoh": "-",
+      "jenis": "Cuti Umum (Semester 1)"
     },
     {
       "bil": 16,
       "peristiwa": "Hari Tahun Baru Cina",
-      "tarikh": "17-18 Februari 2026",
+      "tarikh": "6 - 7 Februari 2027",
       "tempoh": "-",
       "jenis": "Cuti Umum (Semester 1)"
     },
     {
       "bil": 17,
-      "peristiwa": "Nuzul Quran",
-      "tarikh": "7 Mac 2026",
+      "peristiwa": "Cuti Perayaan Hari Tahun Baru Cina",
+      "tarikh": "8 Februari 2027",
       "tempoh": "-",
       "jenis": "Cuti Umum (Semester 1)"
     },
     {
       "bil": 18,
-      "peristiwa": "Pendaftaran Diri Pelajar Baharu (Pascasiswazah)",
-      "tarikh": "23 Feb - 8 Mac 2026",
-      "tempoh": "2 minggu",
-      "jenis": "Aktiviti Akademik (Semester 2)"
+      "peristiwa": "Cuti Semester",
+      "tarikh": "8 - 28 Feb. 2027",
+      "tempoh": "3 minggu",
+      "jenis": "Aktiviti Akademik (Semester 1)"
     },
     {
       "bil": 19,
-      "peristiwa": "Sesi Pembelajaran (Minggu 1-2)",
-      "tarikh": "9 - 22 Mac 2026",
+      "peristiwa": "Pendaftaran Diri Pelajar Baharu (Pascasiswazah)",
+      "tarikh": "15 - 28 Feb. 2027",
       "tempoh": "2 minggu",
       "jenis": "Aktiviti Akademik (Semester 2)"
     },
     {
       "bil": 20,
-      "peristiwa": "Hari Raya Aidilfitri",
-      "tarikh": "21-23 Mac 2026",
+      "peristiwa": "Nuzul Quran",
+      "tarikh": "24 Februari 2027",
       "tempoh": "-",
-      "jenis": "Cuti Umum (Semester 2 & 3)"
+      "jenis": "Cuti Umum (Semester 1)"
     },
     {
       "bil": 21,
-      "peristiwa": "Cuti Perayaan (Aidilfitri)",
-      "tarikh": "23 - 29 Mac 2026",
+      "peristiwa": "Sesi Pembelajaran (Minggu 1)",
+      "tarikh": "1 - 7 Mac 2027",
       "tempoh": "1 minggu",
       "jenis": "Aktiviti Akademik (Semester 2)"
     },
     {
       "bil": 22,
-      "peristiwa": "Sesi Pembelajaran (Minggu 3-7)",
-      "tarikh": "30 Mac - 3 Mei 2026",
-      "tempoh": "5 minggu",
+      "peristiwa": "Cuti Perayaan (Aidilfitri)",
+      "tarikh": "8 - 14 Mac 2027",
+      "tempoh": "1 minggu",
       "jenis": "Aktiviti Akademik (Semester 2)"
     },
     {
       "bil": 23,
-      "peristiwa": "Hari Pekerja",
-      "tarikh": "1 Mei 2026",
+      "peristiwa": "Hari Raya Aidilfitri",
+      "tarikh": "10 - 11 Mac 2027",
       "tempoh": "-",
       "jenis": "Cuti Umum (Semester 2 & 3)"
     },
     {
       "bil": 24,
-      "peristiwa": "Cuti Pertengahan Semester",
-      "tarikh": "4 - 10 Mei 2026",
-      "tempoh": "1 minggu",
+      "peristiwa": "Sesi Pembelajaran (Minggu 2-6)",
+      "tarikh": "15 Mac - 18 Apr. 2027",
+      "tempoh": "5 minggu",
       "jenis": "Aktiviti Akademik (Semester 2)"
     },
     {
       "bil": 25,
-      "peristiwa": "Sesi Pembelajaran (Minggu 8-14)",
-      "tarikh": "11 Mei - 28 Jun 2026",
-      "tempoh": "7 minggu",
+      "peristiwa": "Cuti Pertengahan Semester",
+      "tarikh": "19 - 25 Apr. 2027",
+      "tempoh": "1 minggu",
       "jenis": "Aktiviti Akademik (Semester 2)"
     },
     {
       "bil": 26,
-      "peristiwa": "Hari Raya Aidiladha",
-      "tarikh": "27 Mei 2026",
-      "tempoh": "-",
-      "jenis": "Cuti Umum (Semester 2 & 3)"
+      "peristiwa": "Sesi Pembelajaran (Minggu 7-13)",
+      "tarikh": "26 Apr. - 13 Jun 2027",
+      "tempoh": "7 minggu",
+      "jenis": "Aktiviti Akademik (Semester 2)"
     },
     {
       "bil": 27,
-      "peristiwa": "Pesta Kaamatan",
-      "tarikh": "30-31 Mei 2026",
+      "peristiwa": "Hari Pekerja",
+      "tarikh": "1 Mei 2027",
       "tempoh": "-",
       "jenis": "Cuti Umum (Semester 2 & 3)"
     },
     {
       "bil": 28,
-      "peristiwa": "Hari Wesak",
-      "tarikh": "31 Mei 2026",
+      "peristiwa": "Hari Raya Aidiladha",
+      "tarikh": "17 Mei 2027",
       "tempoh": "-",
       "jenis": "Cuti Umum (Semester 2 & 3)"
     },
     {
       "bil": 29,
-      "peristiwa": "Hari Keputeraan YDP Agong",
-      "tarikh": "1 Jun 2026",
+      "peristiwa": "Hari Wesak",
+      "tarikh": "20 Mei 2027",
       "tempoh": "-",
       "jenis": "Cuti Umum (Semester 2 & 3)"
     },
     {
       "bil": 30,
-      "peristiwa": "Hari Gawai",
-      "tarikh": "1-2 Jun 2026",
+      "peristiwa": "Pesta Kaamatan",
+      "tarikh": "30 - 31 Mei 2027",
       "tempoh": "-",
       "jenis": "Cuti Umum (Semester 2 & 3)"
     },
     {
       "bil": 31,
-      "peristiwa": "Awal Muharam",
-      "tarikh": "17 Jun 2026",
+      "peristiwa": "Hari Gawai",
+      "tarikh": "1 - 2 Jun 2027",
       "tempoh": "-",
       "jenis": "Cuti Umum (Semester 2 & 3)"
     },
     {
       "bil": 32,
+      "peristiwa": "Hari Keputeraan YDP Agong",
+      "tarikh": "7 Jun 2027",
+      "tempoh": "-",
+      "jenis": "Cuti Umum (Semester 2 & 3)"
+    },
+    {
+      "bil": 33,
+      "peristiwa": "Awal Muharam (Maal Hijrah)",
+      "tarikh": "7 Jun 2027",
+      "tempoh": "-",
+      "jenis": "Cuti Umum (Semester 2 & 3)"
+    },
+    {
+      "bil": 34,
       "peristiwa": "Minggu Ulangkaji",
-      "tarikh": "29 Jun - 5 Julai 2026",
+      "tarikh": "14 - 20 Jun 2027",
       "tempoh": "1 minggu",
       "jenis": "Aktiviti Akademik (Semester 2)"
     },
     {
-      "bil": 33,
+      "bil": 35,
       "peristiwa": "Peperiksaan Akhir",
-      "tarikh": "6 - 26 Julai 2026",
+      "tarikh": "21 Jun - 11 Julai 2027",
       "tempoh": "3 minggu",
       "jenis": "Aktiviti Akademik (Semester 2)"
     },
     {
-      "bil": 34,
+      "bil": 36,
       "peristiwa": "Cuti Semester",
-      "tarikh": "27 Julai - 27 Sept. 2026",
+      "tarikh": "12 Julai - 12 Sept. 2027",
       "tempoh": "9 minggu",
       "jenis": "Aktiviti Akademik (Semester 2)"
     },
     {
-      "bil": 35,
+      "bil": 37,
       "peristiwa": "Sesi Pembelajaran",
-      "tarikh": "27 Julai - 13 Sept. 2026",
+      "tarikh": "12 Julai - 29 Ogos 2027",
       "tempoh": "7 minggu",
       "jenis": "Aktiviti Akademik (Semester 3)"
     },
     {
-      "bil": 36,
-      "peristiwa": "Maulidur Rasul",
-      "tarikh": "25 Ogos 2026",
-      "tempoh": "-",
-      "jenis": "Cuti Umum (Semester 2 & 3)"
-    },
-    {
-      "bil": 37,
-      "peristiwa": "Hari Kebangsaan",
-      "tarikh": "31 Ogos 2026",
-      "tempoh": "-",
-      "jenis": "Cuti Umum (Semester 2 & 3)"
-    },
-    {
       "bil": 38,
-      "peristiwa": "Hari Malaysia",
-      "tarikh": "16 September 2026",
+      "peristiwa": "Maulidur Rasul",
+      "tarikh": "15 - 16 Ogos 2027",
       "tempoh": "-",
       "jenis": "Cuti Umum (Semester 2 & 3)"
     },
     {
       "bil": 39,
       "peristiwa": "Peperiksaan Akhir",
-      "tarikh": "14 - 20 Sept. 2026",
+      "tarikh": "30 Ogos - 5 Sept. 2027",
       "tempoh": "1 minggu",
       "jenis": "Aktiviti Akademik (Semester 3)"
+    },
+    {
+      "bil": 40,
+      "peristiwa": "Hari Kebangsaan",
+      "tarikh": "31 Ogos 2027",
+      "tempoh": "-",
+      "jenis": "Cuti Umum (Semester 2 & 3)"
+    },
+    {
+      "bil": 41,
+      "peristiwa": "Hari Malaysia",
+      "tarikh": "16 September 2027",
+      "tempoh": "-",
+      "jenis": "Cuti Umum (Semester 2 & 3)"
     }
   ],
   "nota": [
     "Kategori Pelajar: Prasiswazah (Kampus Induk Bangi, FFAR, FSK) dan Siswazah (Kampus Induk Bangi, FFAR, FSK & FPER-kecuali Program Doktor Pakar)",
-    "Kemaskini rasmi: 26 Feb. 2025",
-    "Sesi kuliah minggu ke-3 Semester 1 (Deepavali) dijalankan secara hibrid bagi pelajar Hindu.",
-    "Sesi kuliah minggu 1 & 2 Semester 2 dijalankan secara hibrid/atas talian sempena Hari Raya Aidilfitri.",
-    "Sesi kuliah minggu ke-12 & 13 Semester 2 dijalankan secara hibrid/atas talian sempena cuti umum Aidiladha, Wesak, Kaamatan, Gawai, dan Keputeraan Agong."
+    "Kemaskini rasmi: 5 Mei 2026",
+    "Sempena perayaan Hari Raya Aidilfitri (10-11 Mac 2027), aktiviti pengajaran & pembelajaran (P&P) serta sebarang bentuk penilaian bagi minggu pertama dan minggu kedua Semester 2 (1-14 Mac 2027) akan dijalankan secara hibrid/atas talian.",
+    "Aktiviti P&P serta penilaian bagi minggu ke-12 hingga minggu ke-14 Semester 2 (17 Mei - 6 Jun 2027) akan dijalankan secara hibrid/atas talian sempena cuti umum Hari Raya Aidiladha, Hari Wesak, Pesta Kaamatan, Hari Gawai, Hari Keputeraan YDP Agong, dan Awal Muharram.",
+    "Pelaksanaan secara hibrid/atas talian di atas adalah tertakluk kepada kesesuaian program pengajian pelajar dan pertimbangan pihak fakulti/universiti."
   ]
 }
