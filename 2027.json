@@ -1,0 +1,361 @@
+{
+  "tahun": 2027,
+  "sumber": "Bahagian Kabinet, Perlembagaan Dan Perhubungan Antara Kerajaan, Jabatan Perdana Menteri",
+  "hari_kelepasan_am": [
+    {
+      "bil": 1,
+      "peristiwa": "Tahun Baharu 2027",
+      "tarikh": "1 Januari 2027",
+      "hari": "Jumaat",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 2,
+      "peristiwa": "Israk dan Mikraj",
+      "tarikh": "6 Januari 2027",
+      "hari": "Rabu",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 3,
+      "peristiwa": "Hari Keputeraan Yang di-Pertuan Besar Negeri Sembilan",
+      "tarikh": "14 Januari 2027",
+      "hari": "Khamis",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 4,
+      "peristiwa": "Hari Thaipusam",
+      "tarikh": "22 Januari 2027",
+      "hari": "Jumaat",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 5,
+      "peristiwa": "Hari Wilayah Persekutuan",
+      "tarikh": "1 Februari 2027",
+      "hari": "Isnin",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 6,
+      "peristiwa": "Tahun Baharu Cina",
+      "tarikh": "6 Februari 2027",
+      "hari": "Sabtu",
+      "jenis": "Persekutuan"
+    },
+    {
+      "bil": 7,
+      "peristiwa": "Tahun Baharu Cina (Hari Kedua)",
+      "tarikh": "7 Februari 2027",
+      "hari": "Ahad",
+      "jenis": "Persekutuan/Negeri"
+    },
+    {
+      "bil": 8,
+      "peristiwa": "Awal Ramadan",
+      "tarikh": "8 Februari 2027",
+      "hari": "Isnin",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 9,
+      "peristiwa": "Hari Pengisytiharan Tarikh Kemerdekaan",
+      "tarikh": "20 Februari 2027",
+      "hari": "Sabtu",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 10,
+      "peristiwa": "Hari Nuzul Al-Quran",
+      "tarikh": "24 Februari 2027",
+      "hari": "Rabu",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 11,
+      "peristiwa": "Hari Ulang Tahun Pertabalan Sultan Terengganu",
+      "tarikh": "4 Mac 2027",
+      "hari": "Khamis",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 12,
+      "peristiwa": "Hari Raya Puasa (Aidilfitri)",
+      "tarikh": "10 Mac 2027",
+      "hari": "Rabu",
+      "jenis": "Persekutuan"
+    },
+    {
+      "bil": 13,
+      "peristiwa": "Hari Raya Puasa (Hari Kedua)",
+      "tarikh": "11 Mac 2027",
+      "hari": "Khamis",
+      "jenis": "Persekutuan"
+    },
+    {
+      "bil": 14,
+      "peristiwa": "Hari Raya Puasa (Hari Ketiga)",
+      "tarikh": "12 Mac 2027",
+      "hari": "Jumaat",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 15,
+      "peristiwa": "Hari Keputeraan Sultan Johor",
+      "tarikh": "23 Mac 2027",
+      "hari": "Selasa",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 16,
+      "peristiwa": "Good Friday",
+      "tarikh": "26 Mac 2027",
+      "hari": "Jumaat",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 17,
+      "peristiwa": "Hari Jadi Yang di-Pertua Negeri Sabah",
+      "tarikh": "30 Mac 2027",
+      "hari": "Selasa",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 18,
+      "peristiwa": "Hari Keputeraan Sultan Terengganu",
+      "tarikh": "26 April 2027",
+      "hari": "Isnin",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 19,
+      "peristiwa": "Hari Pekerja",
+      "tarikh": "1 Mei 2027",
+      "hari": "Sabtu",
+      "jenis": "Persekutuan"
+    },
+    {
+      "bil": 20,
+      "peristiwa": "Hari Arafah",
+      "tarikh": "16 Mei 2027",
+      "hari": "Ahad",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 21,
+      "peristiwa": "Hari Raya Qurban (Aidiladha)",
+      "tarikh": "17 Mei 2027",
+      "hari": "Isnin",
+      "jenis": "Persekutuan"
+    },
+    {
+      "bil": 22,
+      "peristiwa": "Hari Ulang Tahun Keputeraan Raja Perlis",
+      "tarikh": "17 Mei 2027",
+      "hari": "Isnin",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 23,
+      "peristiwa": "Hari Raya Qurban (Hari Kedua)",
+      "tarikh": "18 Mei 2027",
+      "hari": "Selasa",
+      "jenis": "Persekutuan/Negeri"
+    },
+    {
+      "bil": 24,
+      "peristiwa": "Hari Wesak",
+      "tarikh": "20 Mei 2027",
+      "hari": "Khamis",
+      "jenis": "Persekutuan"
+    },
+    {
+      "bil": 25,
+      "peristiwa": "Hari Hol Almarhum Sultan Ahmad Shah",
+      "tarikh": "22 Mei 2027",
+      "hari": "Sabtu",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 26,
+      "peristiwa": "Pesta Kaamatan (Pesta Menuai)",
+      "tarikh": "30 Mei 2027",
+      "hari": "Ahad",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 27,
+      "peristiwa": "Pesta Kaamatan (Hari Kedua)",
+      "tarikh": "31 Mei 2027",
+      "hari": "Isnin",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 28,
+      "peristiwa": "Perayaan Hari Gawai Dayak",
+      "tarikh": "1 Jun 2027",
+      "hari": "Selasa",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 29,
+      "peristiwa": "Perayaan Hari Gawai Dayak (Hari Kedua)",
+      "tarikh": "2 Jun 2027",
+      "hari": "Rabu",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 30,
+      "peristiwa": "Awal Muharam (Maal Hijrah)",
+      "tarikh": "6 Jun 2027",
+      "hari": "Ahad",
+      "jenis": "Persekutuan"
+    },
+    {
+      "bil": 31,
+      "peristiwa": "Hari Keputeraan Rasmi Seri Paduka Baginda Yang di-Pertuan Agong",
+      "tarikh": "7 Jun 2027",
+      "hari": "Isnin",
+      "jenis": "Persekutuan"
+    },
+    {
+      "bil": 32,
+      "peristiwa": "Hari Keputeraan Sultan Kedah",
+      "tarikh": "20 Jun 2027",
+      "hari": "Ahad",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 33,
+      "peristiwa": "Hari Ulang Tahun Perisytiharan Tapak Warisan Dunia",
+      "tarikh": "7 Julai 2027",
+      "hari": "Rabu",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 34,
+      "peristiwa": "Hari Jadi Yang di-Pertua Negeri Pulau Pinang",
+      "tarikh": "10 Julai 2027",
+      "hari": "Sabtu",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 35,
+      "peristiwa": "Hari Hol Almarhum Sultan Iskandar",
+      "tarikh": "11 Julai 2027",
+      "hari": "Ahad",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 36,
+      "peristiwa": "Hari Kemerdekaan Sarawak",
+      "tarikh": "22 Julai 2027",
+      "hari": "Khamis",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 37,
+      "peristiwa": "Hari Keputeraan Sultan Pahang",
+      "tarikh": "30 Julai 2027",
+      "hari": "Jumaat",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 38,
+      "peristiwa": "Hari Keputeraan Nabi Muhammad S.A.W. (Maulidur Rasul)",
+      "tarikh": "15 Ogos 2027",
+      "hari": "Ahad",
+      "jenis": "Persekutuan"
+    },
+    {
+      "bil": 39,
+      "peristiwa": "Hari Jadi Yang di-Pertua Negeri Melaka",
+      "tarikh": "24 Ogos 2027",
+      "hari": "Selasa",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 40,
+      "peristiwa": "Hari Kebangsaan",
+      "tarikh": "31 Ogos 2027",
+      "hari": "Selasa",
+      "jenis": "Persekutuan"
+    },
+    {
+      "bil": 41,
+      "peristiwa": "Hari Malaysia",
+      "tarikh": "16 September 2027",
+      "hari": "Khamis",
+      "jenis": "Persekutuan"
+    },
+    {
+      "bil": 42,
+      "peristiwa": "Hari Keputeraan Sultan Kelantan",
+      "tarikh": "29 September 2027",
+      "hari": "Rabu",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 43,
+      "peristiwa": "Hari Keputeraan Sultan Kelantan (Hari Kedua)",
+      "tarikh": "30 September 2027",
+      "hari": "Khamis",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 44,
+      "peristiwa": "Hari Jadi Yang di-Pertua Negeri Sarawak",
+      "tarikh": "9 Oktober 2027",
+      "hari": "Sabtu",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 45,
+      "peristiwa": "Hari Deepavali",
+      "tarikh": "28 Oktober 2027",
+      "hari": "Khamis",
+      "jenis": "Persekutuan"
+    },
+    {
+      "bil": 46,
+      "peristiwa": "Hari Keputeraan Sultan Perak",
+      "tarikh": "5 November 2027",
+      "hari": "Jumaat",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 47,
+      "peristiwa": "Hari Keputeraan Sultan Selangor",
+      "tarikh": "11 Disember 2027",
+      "hari": "Sabtu",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 48,
+      "peristiwa": "Christmas Eve",
+      "tarikh": "24 Disember 2027",
+      "hari": "Jumaat",
+      "jenis": "Negeri"
+    },
+    {
+      "bil": 49,
+      "peristiwa": "Hari Krismas",
+      "tarikh": "25 Disember 2027",
+      "hari": "Sabtu",
+      "jenis": "Persekutuan"
+    },
+    {
+      "bil": 50,
+      "peristiwa": "Israk dan Mikraj",
+      "tarikh": "26 Disember 2027",
+      "hari": "Ahad",
+      "jenis": "Negeri"
+    }
+  ],
+  "nota": [
+    "Tertakluk kepada perubahan",
+    "(P): Hari Kelepasan Am Persekutuan",
+    "(N): Hari Kelepasan Am Negeri"
+  ]
+}
