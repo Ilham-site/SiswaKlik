@@ -128,6 +128,134 @@
             }
         }
 
+        async function extractOrderedPdfText(pdf) {
+            let fullText = '';
+            for (let i = 1; i <= pdf.numPages; i++) {
+                const page = await pdf.getPage(i);
+                const content = await page.getTextContent();
+
+                // Susun item ikut paksi Y (baris) kemudian X (kiri ke kanan)
+                const items = content.items
+                    .filter(item => item.str && item.str.trim() !== '')
+                    .map(item => ({
+                        str: item.str.trim(),
+                        x: item.transform[4],
+                        y: item.transform[5]
+                    }))
+                    .sort((a, b) => {
+                        const yDiff = b.y - a.y;
+                        if (Math.abs(yDiff) > 4) return yDiff;
+                        return a.x - b.x;
+                    });
+
+                const lines = [];
+                let currentLine = [];
+                let lastY = null;
+
+                for (const item of items) {
+                    if (lastY !== null && Math.abs(item.y - lastY) > 4) {
+                        lines.push(currentLine.join(' '));
+                        currentLine = [];
+                    }
+                    currentLine.push(item.str);
+                    lastY = item.y;
+                }
+                if (currentLine.length) lines.push(currentLine.join(' '));
+
+                fullText += lines.join('\n') + '\n';
+            }
+            return fullText;
+        }
+
+        function parseKMJP(text) {
+            // Fokus pada bahagian jadual sebelum panduan peperiksaan
+            const tablePart = text.split(/PANDUAN DAN PERATURAN PEPERIKSAAN/i)[0] || text;
+            const normalized = tablePart
+                .replace(/\r/g, '\n')
+                .replace(/[ \t]+/g, ' ')
+                .replace(/\|\s*/g, ' ')
+                .trim();
+
+            const courseRegex = /\b([A-Z]{4}\d{4})\b/g;
+            const matches = [...normalized.matchAll(courseRegex)];
+            if (matches.length === 0) return [];
+
+            const rows = [];
+            const venueRegex = /(DEWAN\s*\([^)]+\)|DGEMILANG|DT\s+ABDULLAH\s+M\.?\s*SALLEH|DEWAN\s+PEP[A-Z0-9\s]+|DEWAN\s+[A-Z]+|Penilaian\s+Berterusan)/i;
+
+            for (let i = 0; i < matches.length; i++) {
+                const code = matches[i][1];
+                const startIdx = matches[i].index + code.length;
+                const endIdx = i + 1 < matches.length ? matches[i + 1].index : normalized.length;
+                let block = normalized.slice(startIdx, endIdx).trim();
+
+                // Potong jika ada footer/header luar jadual
+                block = block.split(/No\.\s*Kad\s*Pengenalan|SMPWEB|UNIVERSITI KEBANGSAAN/i)[0].trim();
+
+                const isPB = /Penilaian\s+Berterusan/i.test(block);
+                const dateMatch = block.match(/\b(\d{2}\/\d{2}\/\d{4})\b/);
+                const timeMatch = block.match(/\b(\d{2}:\d{2})\b/);
+                const durationMatch = block.match(/\b(\d+:\d{2}(?:\s*j)?)\b/i);
+                const venueMatch = block.match(venueRegex);
+
+                let setVal = '-';
+                let title = block;
+                let seatVal = '-';
+
+                if (isPB) {
+                    const pbMatch = block.match(/^(?:(\d+)\s+)?(.*?)\s*Penilaian\s+Berterusan/i);
+                    if (pbMatch) {
+                        setVal = pbMatch[1] || '-';
+                        title = pbMatch[2].trim();
+                    }
+                    rows.push([
+                        code,
+                        setVal,
+                        title || '-',
+                        'Penilaian Berterusan',
+                        '-',
+                        '-',
+                        'Penilaian Berterusan',
+                        '-'
+                    ]);
+                    continue;
+                }
+
+                // Ekstrak SET di awal blok jika ada sebelum tajuk
+                const setMatch = block.match(/^(\d{1,2})\s+(?=[A-Z])/);
+                if (setMatch) {
+                    setVal = setMatch[1];
+                    block = block.slice(setMatch[0].length).trim();
+                }
+
+                // Ekstrak NO MEJA di hujung blok (biasanya nombor selepas lokasi)
+                if (venueMatch) {
+                    const afterVenue = block.slice(venueMatch.index + venueMatch[0].length).trim();
+                    const seatMatch = afterVenue.match(/\b(\d{1,4})\b/);
+                    if (seatMatch) seatVal = seatMatch[1];
+
+                    title = block.slice(0, dateMatch ? dateMatch.index : venueMatch.index).trim();
+                } else if (dateMatch) {
+                    title = block.slice(0, dateMatch.index).trim();
+                }
+
+                title = title.replace(/\s+/g, ' ').trim();
+
+                rows.push([
+                    code,
+                    setVal,
+                    title || '-',
+                    dateMatch ? dateMatch[1] : '-',
+                    timeMatch ? timeMatch[1] : '-',
+                    durationMatch ? durationMatch[1].trim() : '-',
+                    venueMatch ? venueMatch[1].trim() : '-',
+                    seatVal
+                ]);
+            }
+
+            return rows;
+        }
+
         async function handleKMJPUpload(input) {
             const file = input.files[0];
             if (!file || !ACCESS_TOKEN) return;
@@ -144,45 +272,23 @@
                 const typedarray = new Uint8Array(arrayBuffer);
                 const pdf = await pdfjsLib.getDocument(typedarray).promise;
 
-                let text = '';
-                for (let i = 1; i <= pdf.numPages; i++) {
-                    const page = await pdf.getPage(i);
-                    const content = await page.getTextContent();
-                    text += content.items.map(item => item.str).join(' ') + '\n';
-                }
+                const text = await extractOrderedPdfText(pdf);
+                console.log('KMJP extracted text:', text);
 
                 const extractedData = parseKMJP(text);
+                console.log('KMJP parsed rows:', extractedData);
+
                 if (extractedData.length > 0) {
                     await updateSiswaKlikSheet(extractedData);
                 } else {
-                    Swal.fire('Ralat', 'Tiada data ditemui.', 'warning');
+                    Swal.fire('Ralat', 'Tiada data ditemui dalam PDF.', 'warning');
                 }
             } catch (e) {
+                console.error(e);
                 Swal.fire('Ralat', 'Gagal memproses fail.', 'error');
             } finally {
                 input.value = '';
             }
-        }
-
-        function parseKMJP(text) {
-            const cleanText = text.replace(/\s+/g, ' ');
-            const pattern = /([A-Z]{4}\d{4})\s+(\d+|-|)\s+(.*?)\s+(\d{2}\/\d{2}\/\d{4}|-|Penilaian\sBerterusan)\s*(\d{2}:\d{2}|-|)\s*(\d+[:\d]*\s*j?|-|)\s*(DEWAN\s\(.*?\)|DGEMILANG|DT\s[A-Z\s]+|DEWAN\s[A-Z]+|DEWAN\sPEP[A-Z0-9\s]+|Penilaian\sBerterusan|-|)\s*(\d+|-|)/gi;
-
-            const rows = [];
-            let m;
-            while ((m = pattern.exec(cleanText)) !== null) {
-                rows.push([
-                    m[1],
-                    (m[2] || '-').trim(),
-                    m[3].trim(),
-                    m[4].trim(),
-                    (m[5] || '-').trim(),
-                    (m[6] || '-').trim(),
-                    (m[7] || '-').trim(),
-                    (m[8] || '-').trim()
-                ]);
-            }
-            return rows;
         }
 
         async function updateSiswaKlikSheet(dataRows) {
@@ -212,6 +318,7 @@
                 Swal.close();
                 await renderExamsFromSheet();
             } catch (err) {
+                console.error(err);
                 Swal.fire('Ralat Cloud', 'Gagal menyambung ke Drive', 'error');
             }
         }
