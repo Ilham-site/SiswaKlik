@@ -161,16 +161,25 @@
         }
 
         function parseKMJP(text) {
-            const cleanText = text.replace(/\s+/g, ' ');
-            const pattern = /([A-Z]{4}\d{4})\s+(\d+)\s+(.*?)\s+(\d{2}\/\d{2}\/\d{4}|-|Penilaian\sBerterusan)\s*(\d{2}:\d{2}|-|)\s*(\d+[:\d]*\s*j?|-|)\s*(DEWAN\s\(.*?\)|DGEMILANG|DT\s[A-Z\s]+|DEWAN\s[A-Z]+|DEWAN\sPEP[A-Z0-9\s]+|Penilaian\sBerterusan|-|)\s*(\d+|-|)/gi;
-            
-            const rows = [];
-            let m;
-            while ((m = pattern.exec(cleanText)) !== null) {
-                rows.push([m[1], m[2], m[3].trim(), m[4], m[5], m[6].trim(), m[7].trim(), m[8]]);
-            }
-            return rows;
-        }
+    const cleanText = text.replace(/\s+/g, ' ');
+    const pattern = /([A-Z]{4}\d{4})\s+(\d+|-|)\s+(.*?)\s+(\d{2}\/\d{2}\/\d{4}|-|Penilaian\sBerterusan)\s*(\d{2}:\d{2}|-|)\s*(\d+[:\d]*\s*j?|-|)\s*(DEWAN\s\(.*?\)|DGEMILANG|DT\s[A-Z\s]+|DEWAN\s[A-Z]+|DEWAN\sPEP[A-Z0-9\s]+|Penilaian\sBerterusan|-|)\s*(\d+|-|)/gi;
+
+    const rows = [];
+    let m;
+    while ((m = pattern.exec(cleanText)) !== null) {
+        rows.push([
+            m[1],
+            m[2] || '-',
+            m[3].trim(),
+            m[4],
+            m[5] || '-',
+            (m[6] || '-').trim(),
+            (m[7] || '-').trim(),
+            m[8] || '-'
+        ]);
+    }
+    return rows;
+}
 
         async function updateSiswaKlikSheet(dataRows) {
             try {
