@@ -99,22 +99,26 @@
                     headers: { 'Authorization': `Bearer ${ACCESS_TOKEN}` }
                 });
                 const data = await res.json();
-                return data.files.length > 0 ? data.files[0].id : null;
-            } catch (e) { return null; }
+                return data.files && data.files.length > 0 ? data.files[0].id : null;
+            } catch (e) {
+                return null;
+            }
         }
 
-        // FUNGSI BARU: Memastikan Sheet3 wujud
         async function ensureSheet3Exists(spreadsheetId) {
             const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}`, {
                 headers: { 'Authorization': `Bearer ${ACCESS_TOKEN}` }
             });
             const ssMetadata = await res.json();
-            const sheetExists = ssMetadata.sheets.some(s => s.properties.title === 'Sheet3');
+            const sheetExists = ssMetadata.sheets?.some(s => s.properties.title === 'Sheet3');
 
             if (!sheetExists) {
                 await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${spreadsheetId}:batchUpdate`, {
                     method: 'POST',
-                    headers: { 'Authorization': `Bearer ${ACCESS_TOKEN}`, 'Content-Type': 'application/json' },
+                    headers: {
+                        'Authorization': `Bearer ${ACCESS_TOKEN}`,
+                        'Content-Type': 'application/json'
+                    },
                     body: JSON.stringify({
                         requests: [{
                             addSheet: { properties: { title: 'Sheet3' } }
@@ -126,88 +130,87 @@
 
         async function handleKMJPUpload(input) {
             const file = input.files[0];
-            if(!file || !ACCESS_TOKEN) return;
-            
-            Swal.fire({ 
-                title: 'Memproses PDF...', 
+            if (!file || !ACCESS_TOKEN) return;
+
+            Swal.fire({
+                title: 'Memproses PDF...',
                 html: '<span class="text-xs">Sila tunggu sebentar.</span>',
                 showConfirmButton: false,
-                didOpen: () => Swal.showLoading() 
+                didOpen: () => Swal.showLoading()
             });
 
             try {
-                const reader = new FileReader();
-                reader.onload = async function() {
-                    const typedarray = new Uint8Array(this.result);
-                    const pdf = await pdfjsLib.getDocument(typedarray).promise;
-                    let text = "";
-                    for(let i=1; i<=pdf.numPages; i++) {
-                        const page = await pdf.getPage(i);
-                        const content = await page.getTextContent();
-                        text += content.items.map(item => item.str).join(" ") + "\n";
-                    }
-                    
-                    const extractedData = parseKMJP(text);
-                    if(extractedData.length > 0) {
-                        await updateSiswaKlikSheet(extractedData);
-                    } else {
-                        Swal.fire('Ralat', 'Tiada data ditemui.', 'warning');
-                    }
-                };
-                reader.readAsArrayBuffer(file);
-            } catch(e) { 
-                Swal.fire('Ralat', 'Gagal memproses fail.', 'error'); 
+                const arrayBuffer = await file.arrayBuffer();
+                const typedarray = new Uint8Array(arrayBuffer);
+                const pdf = await pdfjsLib.getDocument(typedarray).promise;
+
+                let text = '';
+                for (let i = 1; i <= pdf.numPages; i++) {
+                    const page = await pdf.getPage(i);
+                    const content = await page.getTextContent();
+                    text += content.items.map(item => item.str).join(' ') + '\n';
+                }
+
+                const extractedData = parseKMJP(text);
+                if (extractedData.length > 0) {
+                    await updateSiswaKlikSheet(extractedData);
+                } else {
+                    Swal.fire('Ralat', 'Tiada data ditemui.', 'warning');
+                }
+            } catch (e) {
+                Swal.fire('Ralat', 'Gagal memproses fail.', 'error');
+            } finally {
+                input.value = '';
             }
         }
 
         function parseKMJP(text) {
-    const cleanText = text.replace(/\s+/g, ' ');
-    const pattern = /([A-Z]{4}\d{4})\s+(\d+|-|)\s+(.*?)\s+(\d{2}\/\d{2}\/\d{4}|-|Penilaian\sBerterusan)\s*(\d{2}:\d{2}|-|)\s*(\d+[:\d]*\s*j?|-|)\s*(DEWAN\s\(.*?\)|DGEMILANG|DT\s[A-Z\s]+|DEWAN\s[A-Z]+|DEWAN\sPEP[A-Z0-9\s]+|Penilaian\sBerterusan|-|)\s*(\d+|-|)/gi;
+            const cleanText = text.replace(/\s+/g, ' ');
+            const pattern = /([A-Z]{4}\d{4})\s+(\d+|-|)\s+(.*?)\s+(\d{2}\/\d{2}\/\d{4}|-|Penilaian\sBerterusan)\s*(\d{2}:\d{2}|-|)\s*(\d+[:\d]*\s*j?|-|)\s*(DEWAN\s\(.*?\)|DGEMILANG|DT\s[A-Z\s]+|DEWAN\s[A-Z]+|DEWAN\sPEP[A-Z0-9\s]+|Penilaian\sBerterusan|-|)\s*(\d+|-|)/gi;
 
-    const rows = [];
-    let m;
-    while ((m = pattern.exec(cleanText)) !== null) {
-        rows.push([
-            m[1],
-            m[2] || '-',
-            m[3].trim(),
-            m[4],
-            m[5] || '-',
-            (m[6] || '-').trim(),
-            (m[7] || '-').trim(),
-            m[8] || '-'
-        ]);
-    }
-    return rows;
-}
+            const rows = [];
+            let m;
+            while ((m = pattern.exec(cleanText)) !== null) {
+                rows.push([
+                    m[1],
+                    (m[2] || '-').trim(),
+                    m[3].trim(),
+                    m[4].trim(),
+                    (m[5] || '-').trim(),
+                    (m[6] || '-').trim(),
+                    (m[7] || '-').trim(),
+                    (m[8] || '-').trim()
+                ]);
+            }
+            return rows;
+        }
 
         async function updateSiswaKlikSheet(dataRows) {
             try {
-                let ssId = await getFileId(SPREADSHEET_NAME, 'application/vnd.google-apps.spreadsheet');
+                const ssId = await getFileId(SPREADSHEET_NAME, 'application/vnd.google-apps.spreadsheet');
                 if (!ssId) {
                     Swal.fire('Fail Tidak Ditemui', 'Sila pastikan fail Spreadsheet wujud.', 'error');
                     return;
                 }
 
-                // Jalankan semakan Sheet3 sebelum tulis data
                 await ensureSheet3Exists(ssId);
 
-                // Clear data lama
                 await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${ssId}/values/Sheet3!A2:H100:clear`, {
                     method: 'POST',
                     headers: { 'Authorization': `Bearer ${ACCESS_TOKEN}` }
                 });
 
-                // Masukkan data baru
                 await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${ssId}/values/Sheet3!A2?valueInputOption=RAW`, {
                     method: 'PUT',
-                    headers: { 'Authorization': `Bearer ${ACCESS_TOKEN}`, 'Content-Type': 'application/json' },
+                    headers: {
+                        'Authorization': `Bearer ${ACCESS_TOKEN}`,
+                        'Content-Type': 'application/json'
+                    },
                     body: JSON.stringify({ values: dataRows })
                 });
 
                 Swal.close();
-                renderExamsFromSheet();
-
+                await renderExamsFromSheet();
             } catch (err) {
                 Swal.fire('Ralat Cloud', 'Gagal menyambung ke Drive', 'error');
             }
@@ -219,17 +222,16 @@
             const badge = document.getElementById('exam-count-badge');
 
             try {
-                let ssId = await getFileId(SPREADSHEET_NAME, 'application/vnd.google-apps.spreadsheet');
-                if(!ssId) return;
+                const ssId = await getFileId(SPREADSHEET_NAME, 'application/vnd.google-apps.spreadsheet');
+                if (!ssId) return;
 
                 const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${ssId}/values/Sheet3!A2:H30`, {
                     headers: { 'Authorization': `Bearer ${ACCESS_TOKEN}` }
                 });
-                
-                // Jika Sheet3 belum ada masa render awal, abaikan ralat dan tunjuk empty state
+
                 if (res.status === 400) {
-                     container.innerHTML = `<div class="text-center py-12 bg-white rounded-[2rem] border border-slate-200 text-slate-400 font-medium">Tiada data aktif!</div>`;
-                     return;
+                    container.innerHTML = `<div class="text-center py-12 bg-white rounded-[2rem] border border-slate-200 text-slate-400 font-medium">Tiada data aktif!</div>`;
+                    return;
                 }
 
                 const data = await res.json();
@@ -238,24 +240,28 @@
                 badge.classList.remove('hidden');
                 countSpan.innerText = `${exams.length} KURSUS`;
 
-                if(exams.length === 0) {
+                if (exams.length === 0) {
                     container.innerHTML = `<div class="text-center py-12 bg-white rounded-[2rem] border border-slate-200 text-slate-400 font-medium">Tiada data aktif.</div>`;
                     return;
                 }
 
                 container.innerHTML = exams.map(ex => {
-                    const isPB = !ex[3] || ex[3] === '-' || ex[3].toLowerCase().includes('penilaian');
-                    let dateDisplay = "PB";
-                    let monthDisplay = "N/A";
-                    let dayDisplay = "-";
+                    const rawDate = (ex[3] || '').trim();
+                    const isPB = !rawDate || rawDate === '-' || rawDate.toLowerCase().includes('penilaian');
+                    let monthDisplay = 'N/A';
+                    let dayDisplay = '-';
 
                     if (!isPB) {
-                        const dateParts = ex[3].split('/');
+                        const dateParts = rawDate.split('/');
                         const dateObj = new Date(`${dateParts[2]}-${dateParts[1]}-${dateParts[0]}`);
-                        monthDisplay = dateObj.toLocaleString('ms-MY', {month: 'short'});
+                        monthDisplay = dateObj.toLocaleString('ms-MY', { month: 'short' });
                         dayDisplay = dateObj.getDate();
-                        dateDisplay = ""; 
                     }
+
+                    const setLabel = ex[1] && ex[1] !== '-' ? `SET ${ex[1]}` : 'SET -';
+                    const timeLabel = isPB ? '-' : (ex[4] || '-');
+                    const venueLabel = isPB ? 'Penilaian Berterusan' : (ex[6] || '-');
+                    const seatLabel = ex[7] && ex[7] !== '-' ? `NO: ${ex[7]}` : 'NO: -';
 
                     return `
                     <div class="glass-card p-4 rounded-[1.5rem] flex items-center justify-between gap-4 exam-card transition-all duration-300">
@@ -266,27 +272,27 @@
                             </div>
                             <div class="flex-1 overflow-hidden">
                                 <div class="flex items-center gap-2 mb-0.5">
-                                    <h4 class="font-bold text-slate-800 text-sm truncate">${ex[0]}</h4>
-                                    <span class="text-[8px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-500 font-bold">SET ${ex[1]}</span>
+                                    <h4 class="font-bold text-slate-800 text-sm truncate">${ex[0] || ''}</h4>
+                                    <span class="text-[8px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-500 font-bold">${setLabel}</span>
                                 </div>
-                                <p class="text-[10px] text-slate-500 font-semibold truncate mb-1 uppercase">${ex[2]}</p>
+                                <p class="text-[10px] text-slate-500 font-semibold truncate mb-1 uppercase">${ex[2] || ''}</p>
                                 <div class="flex flex-wrap gap-x-3 gap-y-1 text-[9px] font-bold text-slate-400 uppercase">
-                                    <span class="flex items-center gap-1"><i class="fas fa-clock text-blue-400"></i> ${isPB ? '-' : ex[4]}</span>
-                                    <span class="flex items-center gap-1"><i class="fas fa-map-marker-alt text-rose-400"></i> ${isPB ? 'Penilaian Berterusan' : ex[6]} </span>
-                                    ${!isPB ? `<span class="flex items-center gap-1"><i class="fas fa-chair text-amber-400"></i> NO: ${ex[7]}</span>` : ''}
+                                    <span class="flex items-center gap-1"><i class="fas fa-clock text-blue-400"></i> ${timeLabel}</span>
+                                    <span class="flex items-center gap-1"><i class="fas fa-map-marker-alt text-rose-400"></i> ${venueLabel}</span>
+                                    ${!isPB ? `<span class="flex items-center gap-1"><i class="fas fa-chair text-amber-400"></i> ${seatLabel}</span>` : ''}
                                 </div>
                             </div>
                         </div>
                     </div>
-                `}).join('');
-
+                `;
+                }).join('');
             } catch (err) {
                 container.innerHTML = `<div class="text-center py-6 text-rose-500 text-xs font-bold bg-rose-50 rounded-xl">Gagal memuatkan data cloud.</div>`;
             }
         }
 
         window.onload = () => {
-            if(!ACCESS_TOKEN) {
+            if (!ACCESS_TOKEN) {
                 window.location.href = 'login.html';
             } else {
                 renderExamsFromSheet();
